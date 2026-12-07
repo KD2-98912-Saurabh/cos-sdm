@@ -1,0 +1,31 @@
+services:
+  db:
+    build: ./db
+    image: food-db
+    container_name: food-db-c
+    environment:
+      MYSQL_ROOT_PASSWORD: manager
+      MYSQL_DATABASE: foodordering_db
+
+  api:
+    build: ./backend
+    image: food-be
+    container_name: food-be-c
+    environment:
+      DB_HOST: food-db-c
+      DB_USER: root
+      DB_PASSWORD: manager
+      DB_NAME: foodordering_db
+    depends_on:
+      - db
+    ports:
+      - "4000:3000"
+
+  ui:
+    build: ./frontend
+    image: food-fe
+    container_name: food-fe-c
+    depends_on:
+      - api
+    ports:
+      - "8084:80"
